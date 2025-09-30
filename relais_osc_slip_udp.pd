@@ -1,0 +1,16 @@
+#N canvas 629 168 673 521 12;
+#X obj 33 99 comport;
+#X msg 33 26 devices;
+#X msg 106 26 baud 115200 \, open 4;
+#X msg 106 58 close;
+#X obj 33 158 pdchoco/slip_parse;
+#X obj 33 274 netsend -u -b;
+#X msg 101 205 connect 127.0.0.1 8001;
+#X msg 112 237 disconnect;
+#X connect 0 0 4 0;
+#X connect 1 0 0 0;
+#X connect 2 0 0 0;
+#X connect 3 0 0 0;
+#X connect 4 0 5 0;
+#X connect 6 0 5 0;
+#X connect 7 0 5 0;
